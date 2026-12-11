@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 1000 Days!</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #fff5f7);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(236, 64, 122, 0.2);
+    }
+    .score {
+      font-size: 15px;
+      color: #c2185b;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: #ad1457;
+      margin: 0 0 16px;
+      font-size: 26px;
+    }
+    p.letter {
+      color: #333;
+      line-height: 1.8;
+      text-align: left;
+      font-size: 16px;
+      background: #fff9fb;
+      padding: 20px;
+      border-radius: 16px;
+    }
+    .replay-btn {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background: #ec407a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="score">ရမှတ်: {{ score }} / {{ total }}</div>
+    <h1>Happy 1000th Day! 💕</h1>
+    <p class="letter">
+      ဒီနေ့ဆို ချစ်ချစ်တို့ အတူဖြတ်သန်းခဲ့တဲ့ ရက်ပေါင်း ၁၀၀၀ ပြည့်ပြီနော်။<br><br>
+      ပျော်ရွှင်စရာ နေ့ရက်တွေ၊ ခက်ခဲတဲ့ အချိန်တွေ အားလုံးကို အတူကျော်ဖြတ်ပြီး ဒီနေ့အထိ လက်တွဲလာပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်
+      ရှေ့ဆက်မယ့် ရက်ပေါင်း ထောင်ပေါင်းများစွာကိုလည်း ကိုကိုနဲ့ပဲ အတူဖြတ်သန်းချင်ပါတယ်။<br><br>
+      အများကြီးချစ်တယ်နော်ကိုကို🥺🧡
+    </p>
+    <a class="replay-btn" href="{{ url_for('index') }}">ပြန်ကစားမယ်</a>
+  </div>
+<div style="margin-top: 24px; text-align: center;">
+  <button type="button" onclick="startHeartSurprise()" style="padding: 10px 20px; border: none; border-radius: 999px; background: #ff4d8d; color: #fff; font-weight: bold; cursor: pointer;">
+    Surprise ကြည့်မယ် 💖
+  </button>
+  <div id="heartBox" style="display: none; margin-top: 16px;">
+    <canvas id="heartCanvas" width="520" height="460" style="max-width: 100%; border-radius: 16px; background: #000;"></canvas>
+  
+  <script>
+function startHeartSurprise() {
+  const box = document.getElementById("heartBox");
+  const canvas = document.getElementById("heartCanvas");
+  const ctx = canvas.getContext("2d");
+
+  box.style.display = "block";
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2 - 10;
+  const scale = 13.5;
+
+  // ညာဘက်ခြမ်း (0 -> PI) နဲ့ ဘယ်ဘက်ခြမ်း (PI -> 2*PI) ကို အစဉ်လိုက် ဆွဲရန်
+  const totalSteps = 220;
+  let step = 0;
+
+  ctx.fillStyle = "hotpink";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  function getHeartPoint(t) {
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y =
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t);
+    return {
+      px: cx + x * scale,
+      py: cy - y * scale
+    };
+  }
+
+  function drawFrame() {
+    if (step > totalSteps) return;
+
+    // ညာဘက်ခြမ်း (t: 0 မှ Math.PI အထိ)
+    const tRight = (step / totalSteps) * Math.PI;
+    const ptRight = getHeartPoint(tRight);
+
+    // ဘယ်ဘက်ခြမ်း (t: Math.PI မှ 2 * Math.PI အထိ)
+    const tLeft = Math.PI + (step / totalSteps) * Math.PI;
+    const ptLeft = getHeartPoint(tLeft);
+
+    ctx.font = "bold 9.5px Arial";
+    if (step % 3 === 0) {
+      ctx.fillText("I love you", ptRight.px, ptRight.py);
+      ctx.fillText("I love you", ptLeft.px, ptLeft.py);
+    }
+
+    // အသည်းအလယ်မှာ "love you so much Ko Ko"
+    ctx.font = "bold 20px Arial";
+    ctx.fillText("love you so much Ko Ko", cx, cy + 8);
+
+    step++;
+    requestAnimationFrame(drawFrame);
+  }
+
+  drawFrame();
+}
+</script>
+</body>
+</html>
