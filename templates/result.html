@@ -65,7 +65,48 @@
       ပျော်ရွှင်စရာ နေ့ရက်တွေ၊ ခက်ခဲတဲ့ အချိန်တွေ အားလုံးကို အတူကျော်ဖြတ်ပြီး ဒီနေ့အထိ လက်တွဲလာပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်
       ရှေ့ဆက်မယ့် ရက်ပေါင်း ထောင်ပေါင်းများစွာကိုလည်း ကိုကိုနဲ့ပဲ အတူဖြတ်သန်းချင်ပါတယ်။<br><br>
       အများကြီးချစ်တယ်နော်ကိုကို🥺🧡
+   <!-- Surprise 1 ဖွင့်ကြည့်ရန် ခလုတ် -->
+<button id="btn-s1" class="surprise-btn" onclick="openSurprise1()">
+    Surprise ကြည့်မယ် ✨
+</button>
+
+<!-- Surprise 1 အပိုင်း -->
+<div id="surprise-1" style="display: none; margin-top: 20px; padding: 18px; background: rgba(255, 255, 255, 0.85); border-radius: 16px;">
+    <h3>🎁 Surprise #1: ကိုကို့အတွက် မှတ်စုလေး</h3>
+    <p>
+        ၂ နှစ်ကျော် အဝေးမှာ ရှိနေရပေမဲ့ ကိုကို့ရဲ့ ဂရုစိုက်မှုတွေကြောင့် အမြဲ နွေးထွေးရပါတယ်။ 
+        နောက်ထပ် ရက်ပေါင်း အများကြီးကိုလည်း အတူတူ လက်တွဲဖြတ်သန်းသွားမယ်နော်ကိုကို ❤️
     </p>
+    <button id="btn-s2" class="surprise-btn" onclick="openSurprise2()" style="margin-top: 10px;">
+        နောက်ထပ် Surprise ကြည့်မယ် 🎵
+    </button>
+</div>
+
+<!-- Surprise 2 အပိုင်း (One Direction - 18) -->
+<div id="surprise-2" style="display: none; margin-top: 16px; padding: 18px; background: rgba(255, 240, 246, 0.95); border-radius: 16px;">
+    <h3>🎶 Surprise #2: ကိုကို့အတွက် သီချင်းလေး</h3>
+    <p>
+        "I have loved you since we were 18..." 💕<br>
+        ကိုကို့ကို သတိရတိုင်း နားထောင်ဖြစ်တဲ့ သီချင်းလေးမို့ အတူတူ နားထောင်ကြည့်ရအောင်နော် —
+    </p>
+    <a href="https://www.youtube.com/watch?v=VRpzJabYlPE" target="_blank" 
+       style="display: inline-block; margin-top: 8px; padding: 10px 20px; background: #d65a9c; color: white; text-decoration: none; border-radius: 25px; font-weight: bold;">
+        ▶️ One Direction - 18 နားထောင်ရန်
+    </a>
+</div>
+
+<script>
+    function openSurprise1() {
+        document.getElementById("surprise-1").style.display = "block";
+        document.getElementById("btn-s1").style.display = "none";
+    }
+
+    function openSurprise2() {
+        document.getElementById("surprise-2").style.display = "block";
+        document.getElementById("btn-s2").style.display = "none";
+    }
+</script>
+ </p>
     <a class="replay-btn" href="{{ url_for('index') }}">ပြန်ကစားမယ်</a>
   </div>
 <div style="margin-top: 24px; text-align: center;">
