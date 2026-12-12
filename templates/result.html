@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy 1000 Days!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
     <style>
         * {
             box-sizing: border-box;
@@ -11,251 +12,415 @@
 
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: linear-gradient(135deg, #ffe4ec, #fff5f7);
+            background: #f6e7ec;
             min-height: 100vh;
             margin: 0;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-        }
-
-        .card {
-            background: #ffffff;
-            max-width: 560px;
-            width: 100%;
-            border-radius: 24px;
-            padding: 28px 22px;
-            box-shadow: 0 14px 35px rgba(235, 110, 155, 0.16);
-            text-align: center;
+            padding: 28px 16px 48px;
+            overflow-x: hidden;
         }
 
         .score-badge {
-            display: inline-block;
-            background: #fff0f6;
+            background: #ffffff;
             color: #d6336c;
             font-weight: bold;
-            font-size: 15px;
+            font-size: 14px;
             padding: 6px 16px;
             border-radius: 999px;
-            margin-bottom: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(214, 51, 108, 0.12);
         }
 
-        .flow-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: center;
-            justify-content: center;
-            margin: 16px 0;
+        .envelope-stage {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin-top: 45px;
+            margin-bottom: 34px;
         }
 
-        .big-invite-card {
-            width: 250px;
-            min-height: 210px;
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #f2849e;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 14px 30px rgba(170, 65, 95, 0.22);
+        }
+
+        /* အပေါ်အဖုံး (Flap) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 112px solid #f597ad;
+            transform-origin: top center;
+            transition: transform 0.6s ease, z-index 0.6s ease;
+            z-index: 4;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* ဘယ်/ညာ/အောက် အိတ်ပိုင်း */
+        .pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            overflow: hidden;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            pointer-events: none;
+        }
+
+        .pocket::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #f7a6b9;
+            border-right: 150px solid #f7a6b9;
+            border-bottom: 105px solid #ef7894;
+        }
+
+        /* စာရွက်လေး */
+        .letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 8px;
+            height: 175px;
             background: #fffdfd;
-            border: 1.5px solid #f4c2d7;
-            border-radius: 18px;
-            padding: 24px 18px;
+            border-radius: 8px;
+            padding: 14px 14px 12px;
             text-align: center;
-            cursor: pointer;
-            box-shadow: 0 10px 24px rgba(244, 143, 177, 0.16);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+            z-index: 2;
+            overflow-y: auto;
         }
 
-        .big-invite-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 28px rgba(244, 143, 177, 0.25);
+        .envelope.open .letter {
+            transform: translateY(-92px);
+            height: 225px;
+            z-index: 5;
         }
 
-        .side-step-btn {
-            background: #fffdfd;
-            color: #d65a9c;
-            border: 1.5px solid #f4c2d7;
-            padding: 11px 18px;
-            border-radius: 14px;
-            font-size: 14px;
+        .letter-title {
+            font-family: "Patrick Hand", cursive, sans-serif;
+            font-size: 16px;
             font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 6px 14px rgba(244, 143, 177, 0.14);
-            transition: transform 0.2s ease, background 0.2s ease;
+            color: #d6336c;
+            margin-bottom: 6px;
         }
 
-        .side-step-btn:hover {
-            transform: translateY(-2px);
-            background: #fff3f8;
-        }
-
-        .step-box {
-            display: none;
-            background: #fffdfd;
-            border: 1.5px solid #f7c6db;
-            border-radius: 18px;
-            padding: 20px 18px;
-            margin-top: 14px;
-            text-align: left;
-            box-shadow: 0 8px 20px rgba(244, 143, 177, 0.14);
-            animation: fadeSlideIn 0.45s ease forwards;
-        }
-
-        .step-box p {
-            line-height: 1.8;
+        .letter-body {
+            font-size: 12.5px;
+            line-height: 1.65;
             color: #444;
-            margin: 0 0 12px;
         }
 
-        .step-box p:last-child {
-            margin-bottom: 0;
+        .letter-body p {
+            margin: 0 0 8px;
         }
 
-        .heart-final-box {
-            display: none;
-            background: linear-gradient(145deg, #fff0f6, #ffffff);
-            border: 2px solid #ff85b3;
-            border-radius: 20px;
-            padding: 24px 18px;
-            margin-top: 14px;
+        /* မျောတက်လာမယ့် အသည်းပုံများ */
+        .hearts-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: visible;
+        }.floating-heart {
+            position: absolute;
+            bottom: 40px;
+            color: #ff2e7e;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeartUp 2.2s ease-out forwards;
+        }
+
+        @keyframes floatHeartUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.7);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(1.25);
+            }
+        }
+
+        /* OPEN / CLOSE ခလုတ်များ */
+        .controls {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .ctrl-btn {
+            background: #ffffff;
+            color: #e0527b;
+            border: 2px solid #f2849e;
+            padding: 8px 22px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: #f2849e;
+            color: #ffffff;
+        }
+
+        /* Surprise & Song Section */
+        .extra-box {
+            max-width: 440px;
+            width: 100%;
             text-align: center;
-            box-shadow: 0 10px 24px rgba(255, 77, 141, 0.2);
-            animation: fadeSlideIn 0.5s ease forwards;
+            margin-top: 6px;
         }
 
-        .big-heart {
-            font-size: 56px;
-            display: inline-block;
-            animation: heartBeat 1.2s infinite;
+        .surprise-panel {
+            display: none;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 12px;
+            box-shadow: 0 8px 22px rgba(214, 51, 108, 0.12);
+            color: #444;
+            font-size: 14px;
+            line-height: 1.75;
         }
 
         .song-btn {
             display: inline-block;
             margin-top: 10px;
-            padding: 10px 22px;
+            padding: 9px 20px;
             background: #e03e7e;
             color: #ffffff;
             text-decoration: none;
             border-radius: 999px;
             font-weight: bold;
-            font-size: 14px;
-        }.replay-btn {
-            margin-top: 22px;
-            background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
-            color: #ffffff;
-            border: none;
-            padding: 11px 22px;
-            border-radius: 999px;
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        /* အောက်ဆုံးက Text Heart Animation Section */
+        .bottom-heart-section {
+            margin-top: 32px;
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .text-heart-card {
+            width: 100%;
+            background: #0b0b0e;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #heartCanvas {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+        }
+
+        .replay-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #b84a6d;
+            text-decoration: none;
+            font-size: 13px;
             font-weight: bold;
-            cursor: pointer;
-        }
-
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes heartBeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="score-badge">ရမှတ်: {{ score if score is defined else 15 }} / {{ total if total is defined else 15 }}</div>
+    <div class="score-badge">ရမှတ်: {{ score if score is defined else 15 }} / {{ total if total is defined else 15 }}</div>
 
-        <!-- ၁။ အကြီးကြီး ဖိတ်စာကတ် + ဘေးက Surprise ခလုတ် -->
-        <div class="flow-container">
-            <div id="big-invite-card" class="big-invite-card" onclick="showLetterStep()">
-                <div style="font-size: 28px; margin-bottom: 8px;">💌</div>
-                <div style="font-size: 11px; letter-spacing: 1.5px; color: #c88aa3; font-weight: bold;">
-                    1000TH DAY INVITATION
-                </div>
-                <div style="font-size: 18px; font-weight: bold; color: #5a4650; margin: 10px 0 6px;">
-                    ကိုကို့အတွက် အထူးဖိတ်စာ
-                </div>
-                <div style="font-size: 13px; color: #9c7a88;">
-                    ဖိတ်စာကတ်ကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨
+    <div class="envelope-stage">
+        <div class="hearts-layer" id="hearts-layer"></div>
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <div class="letter-title">Happy 1000th Day! 💕</div>
+                <div class="letter-body">
+                    <p>ဒီနေ့ဆို ချစ်ချစ်တို့ အတူဖြတ်သန်းခဲ့တဲ့ ရက်ပေါင်း ၁၀၀၀ ပြည့်ပြီနော်။</p>
+                    <p>ပျော်ရွှင်စရာ နေ့ရက်တွေ၊ ခက်ခဲတဲ့ အချိန်တွေ အားလုံးကို အတူကျော်ဖြတ်ပြီး ဒီနေ့အထိ လက်တွဲလာပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ် ရှေ့ဆက်မယ့် ရက်ပေါင်း ထောင်ပေါင်း များစွာကိုလည်း ကိုကိုနဲ့ပဲ အတူဖြတ်သန်းချင်ပါတယ်။</p>
+                    <p style="color: #d6336c; font-weight: bold;">အများကြီးချစ်တယ် နော်ကိုကို🥺🧡</p>
                 </div>
             </div>
-
-            <!-- ဖိတ်စာဖွင့်ပြီးမှ ဘေးမှာ ပေါ်လာမယ့် Surprise ခလုတ် -->
-            <button id="btn-surprise-1" class="side-step-btn" style="display: none;" onclick="showSurpriseOne()">
-                Surprise ကြည့်မယ် ✨
-            </button>
+            <div class="pocket"></div>
         </div>
+    </div>
+    <div class="controls">
+        <button type="button" class="ctrl-btn" onclick="openEnvelope()">OPEN</button>
+        <button type="button" class="ctrl-btn" onclick="closeEnvelope()">CLOSE</button>
+    </div>
 
-        <!-- ၂။ ဖိတ်စာ နှိပ်လိုက်ရင် ပေါ်လာမယ့် စာ -->
-        <div id="letter-box" class="step-box">
-            <h3 style="margin-top: 0; color: #e03e7e; text-align: center;">Happy 1000th Day! 💕</h3>
-            <p>
-                ဒီနေ့ဆို ချစ်ချစ်တို့ အတူဖြတ်သန်းခဲ့တဲ့ ရက်ပေါင်း ၁၀၀၀ ပြည့်ပြီနော်။
-            </p>
-            <p>
-                ပျော်ရွှင်စရာ နေ့ရက်တွေ၊ ခက်ခဲတဲ့ အချိန်တွေ အားလုံးကို အတူကျော်ဖြတ်ပြီး ဒီနေ့အထိ လက်တွဲလာပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ် ရှေ့ဆက်မယ့် ရက်ပေါင်း ထောင်ပေါင်း များစွာကိုလည်း ကိုကိုနဲ့ပဲ အတူဖြတ်သန်းချင်ပါတယ်။
-            </p>
-            <p style="color: #d65a9c; font-weight: bold; text-align: center;">
-                အများကြီးချစ်တယ် နော်ကိုကို🥺🧡
-            </p>
-        </div>
+    <div class="extra-box">
+        <button type="button" class="ctrl-btn" onclick="toggleSurprise()">SURPRISE 🎵</button>
 
-        <!-- ၃။ ပထမ Surprise နှိပ်လိုက်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
-        <div id="surprise-1-box" class="step-box">
-            <h3 style="margin-top: 0; color: #d65a9c; text-align: center;">🎁 Surprise #1</h3>
-            <p>
-                အဝေးမှာ ရှိနေရပေမဲ့ ကိုကိုက အမြဲ ဦးစားပေးပြီး ချစ်ပေးခဲ့တဲ့ အချိန်တိုင်းအတွက် အရမ်းတန်ဖိုးထားပါတယ်။
-                နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတယ်နော် ✨
-            </p>
-            <div style="text-align: center; margin-top: 14px;">
-                <button id="btn-surprise-2" class="side-step-btn" onclick="showSurpriseTwo()">
-                    နောက်ထပ် Surprise ကြည့်မယ် 🎵
-                </button>
-            </div>
-        </div>
-
-        <!-- ၄။ နောက်ထပ် Surprise နှိပ်လိုက်ရင် ပေါ်လာမယ့် နောက်ဆုံး အသည်းပုံ -->
-        <div id="final-heart-box" class="heart-final-box">
-            <div class="big-heart">💖</div>
-            <h3 style="margin: 10px 0 6px; color: #e03e7e;">Forever Us — 1000 Days & Beyond</h3>
-            <p style="line-height: 1.7; color: #555; margin: 0 0 12px;">
-                "I have loved you since we were 18..." 💕
-            </p>
+        <div class="surprise-panel" id="surprise-panel">
+            <div>"I have loved you since we were 18..." 💕</div>
             <a href="https://www.youtube.com/watch?v=VRpzJabYlPE" target="_blank" rel="noopener noreferrer" class="song-btn">
                 ▶️ One Direction - 18 နားထောင်ရန်
             </a>
         </div>
-        <!-- Quiz ပြန်ဖြေချင်ရင် -->
-        <div>
-            <a href="/">
-                <button type="button" class="replay-btn">ပြန်ကစားမယ်</button>
-            </a>
+    </div>
+
+    <!-- အောက်ဆုံးမှာ အသည်းပုံဆွဲသွားမယ့် Section (အလယ်မှာ love you so much Ko Ko) -->
+    <div class="bottom-heart-section">
+        <div class="text-heart-card">
+            <canvas id="heartCanvas" width="380" height="360"></canvas>
+            <button type="button" class="ctrl-btn" style="margin-top: 10px;" onclick="restartHeartAnimation()">
+                Replay Heart 💖
+            </button>
         </div>
+
+        <a href="/" class="replay-link">↩ ပြန်ကစားမယ်</a>
     </div>
 
     <script>
-        function showLetterStep() {
-            document.getElementById("letter-box").style.display = "block";
-            document.getElementById("btn-surprise-1").style.display = "inline-block";
+        let heartInterval = null;
+
+        function spawnHeart() {
+            const layer = document.getElementById("hearts-layer");
+            const heart = document.createElement("div");
+            const icons = ["♥", "❤", "💕"];
+            heart.className = "floating-heart";
+            heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.left = (25 + Math.random() * 230) + "px";
+            heart.style.fontSize = (16 + Math.random() * 14) + "px";
+            layer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 2200);
         }
 
-        function showSurpriseOne() {
-            document.getElementById("surprise-1-box").style.display = "block";
-            document.getElementById("btn-surprise-1").style.display = "none";
+        function openEnvelope() {
+            const env = document.getElementById("envelope");
+            env.classList.add("open");
+
+            clearInterval(heartInterval);
+            spawnHeart();
+            spawnHeart();
+            heartInterval = setInterval(spawnHeart, 450);
+
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 3500);
         }
 
-        function showSurpriseTwo() {
-            document.getElementById("final-heart-box").style.display = "block";
-            document.getElementById("btn-surprise-2").style.display = "none";
+        function closeEnvelope() {
+            const env = document.getElementById("envelope");
+            env.classList.remove("open");
+            clearInterval(heartInterval);
         }
+
+        function toggleSurprise() {
+            const panel = document.getElementById("surprise-panel");
+            panel.style.display = panel.style.display === "block" ? "none" : "block";
+        }
+
+        /* အသည်းပုံပုံဖော်မယ့် Canvas Animation */
+        const canvas = document.getElementById("heartCanvas");
+        const ctx = canvas.getContext("2d");
+        const totalPoints = 115;
+        let currentIndex = 0;
+        let heartTimer = null;
+
+        function getHeartPoint(t) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(
+                13 * Math.cos(t) -
+                5 * Math.cos(2 * t) -
+                2 * Math.cos(3 * t) -
+                Math.cos(4 * t)
+            );
+            const scale = 9.2;
+            return {
+                px: canvas.width / 2 + x * scale,
+                py: canvas.height / 2 - 12 + y * scale
+            };
+        }
+
+        function drawCenterMessage() {
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#ff85b3";
+            ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
+            ctx.fillText("love you so much Ko Ko", canvas.width / 2, canvas.height / 2 - 6);
+            ctx.font = "16px system-ui, -apple-system, sans-serif";
+            ctx.fillText("💕", canvas.width / 2, canvas.height / 2 + 18);
+            ctx.restore();
+        }
+
+        function drawHeartStep() {
+            ctx.fillStyle = "#0b0b0e";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawCenterMessage();
+
+            for (let i = 0; i <= currentIndex; i++) {
+                const t = (i / totalPoints) * Math.PI * 2;
+                const pt = getHeartPoint(t);
+
+                ctx.save();
+                ctx.translate(pt.px, pt.py);
+                ctx.rotate(Math.sin(t) * 0.25);
+                ctx.fillStyle = i % 2 === 0 ? "#ff6fa5" : "#ff94bd";
+                ctx.font = "bold 10px monospace";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("I Love You", 0, 0);
+                ctx.restore();
+            }
+
+            if (currentIndex < totalPoints - 1) {
+                currentIndex++;
+            } else {
+                clearInterval(heartTimer);
+            }
+        }
+
+        function restartHeartAnimation() {
+            clearInterval(heartTimer);
+            currentIndex = 0;
+            heartTimer = setInterval(drawHeartStep, 45);
+        }
+
+        restartHeartAnimation();
     </script>
 </body>
 </html>
