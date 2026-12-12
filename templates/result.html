@@ -296,7 +296,81 @@
             </a>
         </div>
     </div>
+// Surprise ခလုတ်ကို နှိပ်လိုက်တဲ့အခါ အသည်းပုံ animation ကို ပြပြီး စဆွဲစေမယ့် function
+function revealKoKoHeartSurprise() {
+    const wrap = document.getElementById("ko-ko-heart-wrap");
+    if (wrap) {
+        wrap.style.display = "block";
+        restartHeartAnimation();
+    }
+}
 
+const heartCanvas = document.getElementById("heartCanvas");
+const heartCtx = heartCanvas.getContext("2d");
+const totalHeartPoints = 115;
+let currentHeartIndex = 0;
+let heartAnimTimer = null;
+
+function getHeartPoint(t) {
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+    );
+    const scale = 8.2;
+    return {
+        px: heartCanvas.width / 2 + x * scale,
+        py: heartCanvas.height / 2 - 10 + y * scale
+    };
+}
+
+function drawCenterKoKoText() {
+    heartCtx.save();
+    heartCtx.textAlign = "center";
+    heartCtx.textBaseline = "middle";
+    heartCtx.fillStyle = "#ff85b3";
+    heartCtx.font = "bold 16px system-ui, -apple-system, sans-serif";
+    heartCtx.fillText("love you so much Ko Ko", heartCanvas.width / 2, heartCanvas.height / 2 - 6);
+    heartCtx.font = "15px system-ui, -apple-system, sans-serif";
+    heartCtx.fillText("💕", heartCanvas.width / 2, heartCanvas.height / 2 + 16);
+    heartCtx.restore();
+}
+
+function drawHeartStep() {
+    heartCtx.fillStyle = "#0b0b0e";
+    heartCtx.fillRect(0, 0, heartCanvas.width, heartCanvas.height);
+
+    drawCenterKoKoText();
+
+    for (let i = 0; i <= currentHeartIndex; i++) {
+        const t = (i / totalHeartPoints) * Math.PI * 2;
+        const pt = getHeartPoint(t);
+
+        heartCtx.save();
+        heartCtx.translate(pt.px, pt.py);
+        heartCtx.rotate(Math.sin(t) * 0.25);
+        heartCtx.fillStyle = i % 2 === 0 ? "#ff6fa5" : "#ff94bd";
+        heartCtx.font = "bold 9.5px monospace";
+        heartCtx.textAlign = "center";
+        heartCtx.textBaseline = "middle";
+        heartCtx.fillText("I Love You", 0, 0);
+        heartCtx.restore();
+    }
+
+    if (currentHeartIndex < totalHeartPoints - 1) {
+        currentHeartIndex++;
+    } else {
+        clearInterval(heartAnimTimer);
+    }
+}
+
+function restartHeartAnimation() {
+    clearInterval(heartAnimTimer);
+    currentHeartIndex = 0;
+    heartAnimTimer = setInterval(drawHeartStep, 45);
+}
     <!-- အောက်ဆုံးမှာ အသည်းပုံဆွဲသွားမယ့် Section (အလယ်မှာ love you so much Ko Ko) -->
     <div class="bottom-heart-section">
         <div class="text-heart-card">
