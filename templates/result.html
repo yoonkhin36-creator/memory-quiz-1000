@@ -82,22 +82,35 @@
             border-bottom: 105px solid #ef7894;
         }
 
+      .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin-top: 130px;
+            margin-bottom: 36px;
+        }
+
         .letter {
             position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 8px;
+            left: 14px;
+            right: 14px;
+            bottom: 10px;
             height: 175px;
             background: #fffdfd;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 14px;
             text-align: center;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, z-index 0.3s ease 0.25s;
             z-index: 2;
             overflow-y: auto;
         }
 
+        .envelope.open .letter {
+            transform: translateY(-135px);
+            height: 240px;
+            z-index: 6;
+        }  
         .envelope.open .letter {
             transform: translateY(-96px);
             height: 230px;
@@ -253,14 +266,15 @@
     <!-- ၂။ Surprise နှိပ်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
     <div class="step-card" id="moreLetterBox">
         <p style="margin: 0 0 12px;">
-            ရက်ပေါင်း ၁၀၀၀ ပြည့်တဲ့ ဒီနေ့လေးမှာ ကိုကို့ကို ပိုပြီး ချစ်ရပါတယ်။ နောက်ထပ်လည်း အမှတ်တရတွေ အများကြီး ဆက်ဖန်တီးကြမယ်နော် ✨
+            အဝေးမှာ ရှိနေရပေမဲ့ ကိုကိုက အမြဲ ဦးစားပေးပြီး ချစ်ပေးခဲ့တဲ့ အချိန်တိုင်းအတွက် အရမ်းတန်ဖိုးထားမိပါတယ်
+                နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတာမို့ တစ်ယောက်အပေါ်တစ်ယောက်စစ်မှန်သောချစ်ခြင်းတွေနဲ့လက်လျော့ဘဲရှေ့ဆက်သွားကြမယ်နော်ကိုကို✨
         </p>
         <button type="button" class="ctrl-btn" onclick="showSongStep()">နောက်ထပ်</button>
     </div>
     <!-- ၃။ နောက်ထပ် နှိပ်ရင် ပေါ်လာမယ့် သီချင်း -->
     <div class="step-card" id="songStepBox">
         <p style="margin: 0 0 6px;">"I have loved you since we were 18..." 💕</p>
-        <a href="https://www.youtube.com/watch?v=VRpzJabYlPE" target="_blank" rel="noopener noreferrer" class="song-btn">
+        <a href="https://youtu.be/z-Qox-4NNvE?si=52Ga1QJlatOCz2eZ" target="_blank" rel="noopener noreferrer" class="song-btn">
             ▶️ One Direction - 18
         </a>
         <div style="margin-top: 14px;">
@@ -393,4 +407,3 @@
     </script>
 </body>
 </html>
-    v
