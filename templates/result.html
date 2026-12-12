@@ -98,8 +98,13 @@
             overflow-y: auto;
         }
         .envelope.open .letter {
-            transform: translateY(-105px);
-            z-index: 3;
+            transform: translateY(-145px);
+            opacity: 1,
+                visibility: visible;
+            pointer-events: auto;
+            transition: transform 0.7s cubic-bezier(o.22, 1, 0.36, 1) 0.25s, opacity 0.3s ease 0.25s, visibility 0s linear 0.25s, z-index o.3s ease o.25s;
+            z-index: 6;
+        
         }
         .letter-title {
             font-family: "Patrick Hand", cursive, sans-serif;
