@@ -19,27 +19,16 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 28px 16px 48px;
+            padding: 32px 16px 56px;
             overflow-x: hidden;
         }
 
-        .score-badge {
-            background: #ffffff;
-            color: #d6336c;
-            font-weight: bold;
-            font-size: 14px;
-            padding: 6px 16px;
-            border-radius: 999px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(214, 51, 108, 0.12);
-        }
-
-        .envelope-stage {
+        .envelope-wrapper {
             position: relative;
             width: 300px;
             height: 200px;
-            margin-top: 45px;
-            margin-bottom: 34px;
+            margin-top: 60px;
+            margin-bottom: 36px;
         }
 
         .envelope {
@@ -52,7 +41,6 @@
             box-shadow: 0 14px 30px rgba(170, 65, 95, 0.22);
         }
 
-        /* အပေါ်အဖုံး (Flap) */
         .flap {
             position: absolute;
             top: 0;
@@ -72,7 +60,6 @@
             z-index: 1;
         }
 
-        /* ဘယ်/ညာ/အောက် အိတ်ပိုင်း */
         .pocket {
             position: absolute;
             inset: 0;
@@ -95,7 +82,6 @@
             border-bottom: 105px solid #ef7894;
         }
 
-        /* စာရွက်လေး */
         .letter {
             position: absolute;
             left: 16px;
@@ -104,7 +90,7 @@
             height: 175px;
             background: #fffdfd;
             border-radius: 8px;
-            padding: 14px 14px 12px;
+            padding: 14px;
             text-align: center;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
             transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
@@ -113,8 +99,8 @@
         }
 
         .envelope.open .letter {
-            transform: translateY(-92px);
-            height: 225px;
+            transform: translateY(-96px);
+            height: 230px;
             z-index: 5;
         }
 
@@ -136,14 +122,15 @@
             margin: 0 0 8px;
         }
 
-        /* မျောတက်လာမယ့် အသည်းပုံများ */
         .hearts-layer {
             position: absolute;
             inset: 0;
             pointer-events: none;
             z-index: 6;
             overflow: visible;
-        }.floating-heart {
+        }
+
+        .floating-heart {
             position: absolute;
             bottom: 40px;
             color: #ff2e7e;
@@ -152,8 +139,7 @@
             animation: floatHeartUp 2.2s ease-out forwards;
         }
 
-        @keyframes floatHeartUp {
-            0% {
+        @keyframes floatHeartUp {0% {
                 opacity: 0;
                 transform: translateY(0) scale(0.7);
             }
@@ -166,46 +152,41 @@
             }
         }
 
-        /* OPEN / CLOSE ခလုတ်များ */
         .controls {
             display: flex;
-            gap: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: center;
-            margin-bottom: 18px;
         }
 
         .ctrl-btn {
             background: #ffffff;
             color: #e0527b;
             border: 2px solid #f2849e;
-            padding: 8px 22px;
+            padding: 8px 20px;
             border-radius: 6px;
             font-size: 13px;
             font-weight: bold;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .ctrl-btn:hover {
+        .ctrl-btn:hover,
+        .ctrl-btn.active {
             background: #f2849e;
             color: #ffffff;
         }
 
-        /* Surprise & Song Section */
-        .extra-box {
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-            margin-top: 6px;
-        }
-
-        .surprise-panel {
+        .step-card {
             display: none;
+            max-width: 420px;
+            width: 100%;
             background: #ffffff;
-            border-radius: 16px;
+            border-radius: 14px;
             padding: 18px;
-            margin-top: 12px;
+            margin-top: 16px;
+            text-align: center;
             box-shadow: 0 8px 22px rgba(214, 51, 108, 0.12);
             color: #444;
             font-size: 14px;
@@ -224,49 +205,30 @@
             font-size: 13px;
         }
 
-        /* အောက်ဆုံးက Text Heart Animation Section */
-        .bottom-heart-section {
-            margin-top: 32px;
+        .heart-canvas-box {
+            display: none;
+            max-width: 390px;
             width: 100%;
-            max-width: 440px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .text-heart-card {
-            width: 100%;
-            background: #0b0b0e;
-            border-radius: 20px;
-            padding: 16px;
+            background: #050507;
+            border-radius: 18px;
+            padding: 14px;
+            margin-top: 16px;
+            text-align: center;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
-        #heartCanvas {
+        #textHeartCanvas {
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
             height: auto;
             display: block;
-            border-radius: 14px;
-        }
-
-        .replay-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #b84a6d;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
+            margin: 0 auto;
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
-    <div class="score-badge">ရမှတ်: {{ score if score is defined else 15 }} / {{ total if total is defined else 15 }}</div>
-
-    <div class="envelope-stage">
+    <div class="envelope-wrapper">
         <div class="hearts-layer" id="hearts-layer"></div>
         <div class="envelope" id="envelope">
             <div class="flap"></div>
@@ -281,110 +243,41 @@
             <div class="pocket"></div>
         </div>
     </div>
+
     <div class="controls">
-        <button type="button" class="ctrl-btn" onclick="openEnvelope()">OPEN</button>
-        <button type="button" class="ctrl-btn" onclick="closeEnvelope()">CLOSE</button>
+        <button type="button" class="ctrl-btn" id="openBtn" onclick="openEnvelope()">OPEN</button>
+        <button type="button" class="ctrl-btn" id="closeBtn" onclick="closeEnvelope()">CLOSE</button>
+        <button type="button" class="ctrl-btn" onclick="showMoreLetter()">Surprise</button>
     </div>
 
-    <div class="extra-box">
-        <button type="button" class="ctrl-btn" onclick="toggleSurprise()">SURPRISE 🎵</button>
-
-        <div class="surprise-panel" id="surprise-panel">
-            <div>"I have loved you since we were 18..." 💕</div>
-            <a href="https://www.youtube.com/watch?v=VRpzJabYlPE" target="_blank" rel="noopener noreferrer" class="song-btn">
-                ▶️ One Direction - 18 နားထောင်ရန်
-            </a>
+    <!-- ၂။ Surprise နှိပ်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
+    <div class="step-card" id="moreLetterBox">
+        <p style="margin: 0 0 12px;">
+            ရက်ပေါင်း ၁၀၀၀ ပြည့်တဲ့ ဒီနေ့လေးမှာ ကိုကို့ကို ပိုပြီး ချစ်ရပါတယ်။ နောက်ထပ်လည်း အမှတ်တရတွေ အများကြီး ဆက်ဖန်တီးကြမယ်နော် ✨
+        </p>
+        <button type="button" class="ctrl-btn" onclick="showSongStep()">နောက်ထပ်</button>
+    </div>
+    <!-- ၃။ နောက်ထပ် နှိပ်ရင် ပေါ်လာမယ့် သီချင်း -->
+    <div class="step-card" id="songStepBox">
+        <p style="margin: 0 0 6px;">"I have loved you since we were 18..." 💕</p>
+        <a href="https://www.youtube.com/watch?v=VRpzJabYlPE" target="_blank" rel="noopener noreferrer" class="song-btn">
+            ▶️ One Direction - 18
+        </a>
+        <div style="margin-top: 14px;">
+            <button type="button" class="ctrl-btn" onclick="showKoKoHeartStep()">နောက်ထပ် Surprise</button>
         </div>
     </div>
-// Surprise ခလုတ်ကို နှိပ်လိုက်တဲ့အခါ အသည်းပုံ animation ကို ပြပြီး စဆွဲစေမယ့် function
-function revealKoKoHeartSurprise() {
-    const wrap = document.getElementById("ko-ko-heart-wrap");
-    if (wrap) {
-        wrap.style.display = "block";
-        restartHeartAnimation();
-    }
-}
 
-const heartCanvas = document.getElementById("heartCanvas");
-const heartCtx = heartCanvas.getContext("2d");
-const totalHeartPoints = 115;
-let currentHeartIndex = 0;
-let heartAnimTimer = null;
-
-function getHeartPoint(t) {
-    const x = 16 * Math.pow(Math.sin(t), 3);
-    const y = -(
-        13 * Math.cos(t) -
-        5 * Math.cos(2 * t) -
-        2 * Math.cos(3 * t) -
-        Math.cos(4 * t)
-    );
-    const scale = 8.2;
-    return {
-        px: heartCanvas.width / 2 + x * scale,
-        py: heartCanvas.height / 2 - 10 + y * scale
-    };
-}
-
-function drawCenterKoKoText() {
-    heartCtx.save();
-    heartCtx.textAlign = "center";
-    heartCtx.textBaseline = "middle";
-    heartCtx.fillStyle = "#ff85b3";
-    heartCtx.font = "bold 16px system-ui, -apple-system, sans-serif";
-    heartCtx.fillText("love you so much Ko Ko", heartCanvas.width / 2, heartCanvas.height / 2 - 6);
-    heartCtx.font = "15px system-ui, -apple-system, sans-serif";
-    heartCtx.fillText("💕", heartCanvas.width / 2, heartCanvas.height / 2 + 16);
-    heartCtx.restore();
-}
-
-function drawHeartStep() {
-    heartCtx.fillStyle = "#0b0b0e";
-    heartCtx.fillRect(0, 0, heartCanvas.width, heartCanvas.height);
-
-    drawCenterKoKoText();
-
-    for (let i = 0; i <= currentHeartIndex; i++) {
-        const t = (i / totalHeartPoints) * Math.PI * 2;
-        const pt = getHeartPoint(t);
-
-        heartCtx.save();
-        heartCtx.translate(pt.px, pt.py);
-        heartCtx.rotate(Math.sin(t) * 0.25);
-        heartCtx.fillStyle = i % 2 === 0 ? "#ff6fa5" : "#ff94bd";
-        heartCtx.font = "bold 9.5px monospace";
-        heartCtx.textAlign = "center";
-        heartCtx.textBaseline = "middle";
-        heartCtx.fillText("I Love You", 0, 0);
-        heartCtx.restore();
-    }
-
-    if (currentHeartIndex < totalHeartPoints - 1) {
-        currentHeartIndex++;
-    } else {
-        clearInterval(heartAnimTimer);
-    }
-}
-
-function restartHeartAnimation() {
-    clearInterval(heartAnimTimer);
-    currentHeartIndex = 0;
-    heartAnimTimer = setInterval(drawHeartStep, 45);
-}
-    <!-- အောက်ဆုံးမှာ အသည်းပုံဆွဲသွားမယ့် Section (အလယ်မှာ love you so much Ko Ko) -->
-    <div class="bottom-heart-section">
-        <div class="text-heart-card">
-            <canvas id="heartCanvas" width="380" height="360"></canvas>
-            <button type="button" class="ctrl-btn" style="margin-top: 10px;" onclick="restartHeartAnimation()">
-                Replay Heart 💖
-            </button>
-        </div>
-
-        <a href="/" class="replay-link">↩ ပြန်ကစားမယ်</a>
+    <!-- ၄။ နောက်ထပ် Surprise နှိပ်ရင် ပေါ်လာမယ့် အသည်းပုံ (အလယ်မှာ love you so much Ko Ko) -->
+    <div class="heart-canvas-box" id="kokoHeartBox">
+        <canvas id="textHeartCanvas" width="360" height="340"></canvas>
+        <button type="button" class="ctrl-btn" style="margin-top: 10px;" onclick="startTextHeart()">
+            Replay 💖
+        </button>
     </div>
 
     <script>
-        let heartInterval = null;
+        let heartTimer = null;
 
         function spawnHeart() {
             const layer = document.getElementById("hearts-layer");
@@ -404,36 +297,47 @@ function restartHeartAnimation() {
         function openEnvelope() {
             const env = document.getElementById("envelope");
             env.classList.add("open");
+            document.getElementById("openBtn").classList.add("active");
+            document.getElementById("closeBtn").classList.remove("active");
 
-            clearInterval(heartInterval);
+            clearInterval(heartTimer);
             spawnHeart();
             spawnHeart();
-            heartInterval = setInterval(spawnHeart, 450);
+            heartTimer = setInterval(spawnHeart, 450);
 
             setTimeout(() => {
-                clearInterval(heartInterval);
+                clearInterval(heartTimer);
             }, 3500);
         }
 
         function closeEnvelope() {
             const env = document.getElementById("envelope");
             env.classList.remove("open");
-            clearInterval(heartInterval);
+            document.getElementById("closeBtn").classList.add("active");
+            document.getElementById("openBtn").classList.remove("active");
+            clearInterval(heartTimer);
         }
 
-        function toggleSurprise() {
-            const panel = document.getElementById("surprise-panel");
-            panel.style.display = panel.style.display === "block" ? "none" : "block";
+        function showMoreLetter() {
+            document.getElementById("moreLetterBox").style.display = "block";
         }
 
-        /* အသည်းပုံပုံဖော်မယ့် Canvas Animation */
-        const canvas = document.getElementById("heartCanvas");
+        function showSongStep() {
+            document.getElementById("songStepBox").style.display = "block";
+        }
+
+        function showKoKoHeartStep() {
+            document.getElementById("kokoHeartBox").style.display = "block";
+            startTextHeart();
+        }
+
+        const canvas = document.getElementById("textHeartCanvas");
         const ctx = canvas.getContext("2d");
-        const totalPoints = 115;
-        let currentIndex = 0;
-        let heartTimer = null;
+        const totalPts = 130;
+        let idx = 0;
+        let drawInterval = null;
 
-        function getHeartPoint(t) {
+        function heartCoord(t) {
             const x = 16 * Math.pow(Math.sin(t), 3);
             const y = -(
                 13 * Math.cos(t) -
@@ -441,60 +345,52 @@ function restartHeartAnimation() {
                 2 * Math.cos(3 * t) -
                 Math.cos(4 * t)
             );
-            const scale = 9.2;
             return {
-                px: canvas.width / 2 + x * scale,
-                py: canvas.height / 2 - 12 + y * scale
+                x: canvas.width / 2 + x * 8.6,
+                y: canvas.height / 2 - 8 + y * 8.6
             };
         }
 
-        function drawCenterMessage() {
+        function renderHeartFrame() {
+            ctx.fillStyle = "#050507";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // အသည်းပုံအလယ်က စာသား
             ctx.save();
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.fillStyle = "#ff85b3";
-            ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
-            ctx.fillText("love you so much Ko Ko", canvas.width / 2, canvas.height / 2 - 6);
-            ctx.font = "16px system-ui, -apple-system, sans-serif";
-            ctx.fillText("💕", canvas.width / 2, canvas.height / 2 + 18);
+            ctx.font = "bold 16px system-ui, -apple-system, sans-serif";
+            ctx.fillText("love you so much Ko Ko", canvas.width / 2, canvas.height / 2 - 4);
             ctx.restore();
-        }
-
-        function drawHeartStep() {
-            ctx.fillStyle = "#0b0b0e";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            drawCenterMessage();
-
-            for (let i = 0; i <= currentIndex; i++) {
-                const t = (i / totalPoints) * Math.PI * 2;
-                const pt = getHeartPoint(t);
-
+            // ဗီဒီယိုထဲကလို I Love You စာသားလေးတွေနဲ့ အသည်းပုံဖော်ခြင်း
+            for (let i = 0; i <= idx; i++) {
+                const t = (i / totalPts) * Math.PI * 2;
+                const p = heartCoord(t);
                 ctx.save();
-                ctx.translate(pt.px, pt.py);
-                ctx.rotate(Math.sin(t) * 0.25);
-                ctx.fillStyle = i % 2 === 0 ? "#ff6fa5" : "#ff94bd";
-                ctx.font = "bold 10px monospace";
+                ctx.translate(p.x, p.y);
+                ctx.rotate(Math.sin(t) * 0.22);
+                ctx.fillStyle = i % 2 === 0 ? "#f48fb1" : "#ff6b9d";
+                ctx.font = "bold 9px monospace";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText("I Love You", 0, 0);
                 ctx.restore();
             }
 
-            if (currentIndex < totalPoints - 1) {
-                currentIndex++;
+            if (idx < totalPts - 1) {
+                idx++;
             } else {
-                clearInterval(heartTimer);
+                clearInterval(drawInterval);
             }
         }
 
-        function restartHeartAnimation() {
-            clearInterval(heartTimer);
-            currentIndex = 0;
-            heartTimer = setInterval(drawHeartStep, 45);
+        function startTextHeart() {
+            clearInterval(drawInterval);
+            idx = 0;
+            drawInterval = setInterval(renderHeartFrame, 45);
         }
-
-        restartHeartAnimation();
     </script>
 </body>
 </html>
+    v
