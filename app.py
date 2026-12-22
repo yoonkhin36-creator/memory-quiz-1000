@@ -2,6 +2,16 @@ from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 app.secret_key = "1000-days-secret-key"
+ANNIVERSARY_PW = "442024"  # ကိုယ့် Anni date နဲ့ ပြောင်းပါ
+
+@app.route("/api/verify-anni", methods=["POST"])
+def verify_anni():
+    data = request.get_json(silent=True) or {}
+    pw = str(data.get("password", "")).strip()
+
+    if pw == ANNIVERSARY_PW:
+        return jsonify({"ok": True})
+    return jsonify({"ok": False, "message": "Date မမှန်သေးဘူးနော် ကိုကို 🥺"}), 401
 QUESTIONS = [
     {
         "question": "ချစ်ချစ်တို့ ပထမဆုံး အတူသွားခဲ့တဲ့ နေရာက ဘယ်နေရာလဲ?",
