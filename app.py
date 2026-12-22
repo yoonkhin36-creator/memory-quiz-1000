@@ -9,7 +9,7 @@ app.secret_key = "1000-days-secret-key"
     <input
         type="password"
         id="anniPwInput"
-        placeholder="ဥပမာ 20240321"
+        placeholder="442024"
         style="padding: 8px 12px; border: 1.5px solid #f2849e; border-radius: 8px; width: 70%; max-width: 220px; text-align: center;"
     />
     <div style="margin-top: 10px;">
