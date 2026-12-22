@@ -2,21 +2,6 @@ from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
 app.secret_key = "1000-days-secret-key"
-<div class="step-card" id="pwGateBox" style="display: none;">
-    <p style="margin: 0 0 10px; font-weight: bold; color: #d6336c;">
-        🔐 Anniversary Date ထည့်ပါ
-    </p>
-    <input
-        type="password"
-        id="anniPwInput"
-        placeholder="442024"
-        style="padding: 8px 12px; border: 1.5px solid #f2849e; border-radius: 8px; width: 70%; max-width: 220px; text-align: center;"
-    />
-    <div style="margin-top: 10px;">
-        <button type="button" class="ctrl-btn" onclick="checkAnniPw()">Unlock 💖</button>
-    </div>
-    <p id="pwErrorMsg" style="margin: 8px 0 0; color: #c92a2a; font-size: 12.5px;"></p>
-</div>
 QUESTIONS = [
     {
         "question": "ချစ်ချစ်တို့ ပထမဆုံး အတူသွားခဲ့တဲ့ နေရာက ဘယ်နေရာလဲ?",
