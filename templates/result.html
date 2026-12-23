@@ -274,7 +274,12 @@
         <button type="button" class="ctrl-btn" id="closeBtn" onclick="closeEnvelope()">CLOSE</button>
         <button type="button" class="ctrl-btn" onclick="showMoreLetter()">Surprise</button>
     </div>
-
+    function showMoreLetter() {
+    const box = document.getElementById("moreLetterBox");
+    if (!box) return;
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
     <!-- ၂။ Surprise နှိပ်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
     <div class="step-card" id="moreLetterBox" style="color: #444444;">
         <p style="margin: 0 0 12px;">
