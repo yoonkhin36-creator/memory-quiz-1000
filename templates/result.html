@@ -274,12 +274,7 @@
         <button type="button" class="ctrl-btn" id="closeBtn" onclick="closeEnvelope()">CLOSE</button>
         <button type="button" class="ctrl-btn" onclick="showMoreLetter()">Surprise</button>
     </div>
-function showMoreLetter() {
-    const morebox = document.getElementById("moreLetterBox");
-    if (!box) return;
-    box.style.display = "block";
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
+
     <!-- ၂။ Surprise နှိပ်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
     <div class="step-card" id="moreLetterBox" style="color: #444444;">
         <p style="margin: 0 0 12px;">
@@ -328,32 +323,9 @@ function showMoreLetter() {
             document.getElementById("anniPwInput").focus();
         }
 
-        async function checkAnniPw() {
-            const input = document.getElementById("anniPwInput");
-            const err = document.getElementById("pwErrorMsg");
-            const value = input.value.trim();
-
+       
             err.textContent = "";
-
-            try {
-                const res = await fetch("/api/verify-anni", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ password: value })
-                });
-                const data = await res.json();
-
-                if (res.ok && data.ok) {
-                    isPwUnlocked = true;
-                    document.getElementById("pwGateBox").style.display = "none";
-                    document.getElementById("moreLetterBox").style.display = "block";
-                } else {
-                    err.textContent = data.message || "Date မမှန်သေးဘူးနော် ကိုကို 🥺";
-                }
-            } catch (e) {
-                err.textContent = "Server နဲ့ ချိတ်မရသေးဘူး၊ ပြန်စမ်းကြည့်ပါနော်";
-            }
-        }
+        
         function spawnHeart() {
             const layer = document.getElementById("hearts-layer");
             const heart = document.createElement("div");
@@ -392,7 +364,12 @@ function showMoreLetter() {
             document.getElementById("openBtn").classList.remove("active");
             clearInterval(heartTimer);
         }
-
+       function showMoreLetter() {
+    const box = document.getElementById("moreLetterBox");
+    if (!box) return;
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
         function showSongStep() {
             document.getElementById("songStepBox").style.display = "block";
         }
