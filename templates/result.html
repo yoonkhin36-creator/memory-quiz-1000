@@ -279,7 +279,7 @@
     <div class="step-card" id="moreLetterBox" style="color: #444444;">
         <p style="margin: 0 0 12px;">
             အဝေးမှာ ရှိနေရပေမဲ့ ကိုကိုက အမြဲ ဦးစားပေးပြီး ချစ်ပေးခဲ့တဲ့ အချိန်တိုင်းအတွက် အရမ်းတန်ဖိုးထားမိပါတယ်
-            နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတာမို့ တစ်ယောက်အပေါ်တစ်ယောက်စစ်မှန်သောချစ်ခြင်းတွေနဲ့လက်လျော့ဘဲရှေ့ဆက်သွားကြမယ်နော်ကိုကို✨
+            နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတာမို့ တစ်ယောက်အပေါ်တစ်ယောက်စစ်မှန်သောချစ်ခြင်းတွေနဲ့လက်မလျော့ဘဲရှေ့ဆက်သွားကြမယ်နော်ကိုကို✨
         </p>
         <button type="button" class="ctrl-btn" onclick="showSongStep()">ဆက်ကြည့်မယ်</button>
     </div>
@@ -312,17 +312,7 @@
         let heartTimer = null;
         let isPwUnlocked = false;
 
-        function showMoreLetter() {
-            if (isPwUnlocked) {
-                document.getElementById("moreLetterBox").style.display = "block";
-                return;
-            }
-            const gate = document.getElementById("pwGateBox");
-            gate.style.display = "block";
-            document.getElementById("pwErrorMsg").textContent = "";
-            document.getElementById("anniPwInput").focus();
-        }
-
+        
        
             err.textContent = "";
         
