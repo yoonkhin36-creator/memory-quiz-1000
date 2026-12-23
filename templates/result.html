@@ -309,27 +309,60 @@
     </div>
 
     <script>
+        
         let heartTimer = null;
-        let isPwUnlocked = false;
+let heartStep = 0;
 
-        
-       
-            err.textContent = "";
-        
-        function spawnHeart() {
-            const layer = document.getElementById("hearts-layer");
-            const heart = document.createElement("div");
-            const icons = ["♥️", "❤️", "💕"];
-            heart.className = "floating-heart";
-            heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-            heart.style.left = (25 + Math.random() * 230) + "px";
-            heart.style.fontSize = (16 + Math.random() * 14) + "px";
-            layer.appendChild(heart);
+function showKoKoHeartStep() {
+    const box = document.getElementById("kokoHeartBox");
+    if (!box) return;
+    box.style.display = "block";
+    requestAnimationFrame(() => box.classList.add("open"));
+    startTextHeart();
+}
 
-            setTimeout(() => {
-                heart.remove();
-            }, 2200);
+function startTextHeart() {
+    const canvas = document.getElementById("textHeartCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const w = canvas.clientWidth || 320;
+    const h = canvas.clientHeight || 320;
+    canvas.width = w;
+    canvas.height = h;
+
+    clearInterval(heartTimer);
+    heartStep = 0;
+
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, w, h);
+
+    const total = 180;
+    heartTimer = setInterval(() => {
+        if (heartStep >= total) {
+            clearInterval(heartTimer);
+            return;
         }
+        const t = (heartStep / total) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t)
+        );
+
+        const scale = Math.min(w, h) / 38;
+        const px = w / 2 + x * scale;
+        const py = h / 2 + y * scale - h * 0.04;
+
+        ctx.fillStyle = "#ff5c8a";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText("❤️", px - 6, py + 4);
+        heartStep++;
+    }, 20);
+}
 
         function openEnvelope() {
             const env = document.getElementById("envelope");
