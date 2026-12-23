@@ -37,6 +37,7 @@
             height: 100%;
             background: #f9b8c7;
             border-radius: 10px;
+            overflow: hidden;
             box-shadow: 0 12px 28px rgba(214, 51, 108, 0.18);
         }
 
@@ -92,13 +93,20 @@
             padding: 14px;
             text-align: center;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, z-index 0.2s;
-            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.25s ease, z-index 0.2s;
+            z-index: 1;
             overflow-y: auto;
+        }
+        .envelope.open{
+            overflow: visible;
         }
 
         .envelope.open .letter {
             transform: translateY(-120px);
+            opacity: 1;
+            pointer-events: auto;
             z-index: 6;
         }
 
