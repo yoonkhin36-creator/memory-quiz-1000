@@ -20,33 +20,45 @@
             align-items: center;
             justify-content: center;
             padding: 32px 16px 56px;
-            overflow-x: visible;
+            overflow-x: hidden;
         }
-.envelope-wrapper {
-    position: relative;
-    overflow: hidden;
-}
 
-.letter {
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.4s ease, opacity 0.3s ease;
-}
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 205px;
+            margin-bottom: 28px;
+            overflow: visible;
+        }
 
-.envelope-wrapper.open .letter {
-    z-index: 2;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(-20px);
-}
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #f9b8c7;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(214, 51, 108, 0.18);
+        }
 
-.envelope-flap,
-.pocket {
-    position: relative;
-    z-index: 3;
-}
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 112px solid #f2849e;
+            transform-origin: top center;
+            transition: transform 0.55s ease, z-index 0.2s ease 0.25s;
+            z-index: 5;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
         .pocket {
             position: absolute;
             inset: 0;
@@ -58,7 +70,7 @@
         }
 
         .pocket::before {
-            content: ""
+            content: "";
             position: absolute;
             bottom: 0;
             left: 0;
@@ -80,18 +92,16 @@
             padding: 14px;
             text-align: center;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, z-index 0.2s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; z-index: 2;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, z-index 0.2s;
+            z-index: 2;
             overflow-y: auto;
         }
+
         .envelope.open .letter {
-            transform: translateY(-145px);
-            opacity: 1,
-                visibility: visible;
-            pointer-events: auto;
-            transition: transform 0.7s cubic-bezier(o.22, 1, 0.36, 1) 0.25s, opacity 0.3s ease 0.25s, visibility 0s linear 0.25s, z-index o.3s ease o.25s;
+            transform: translateY(-120px);
             z-index: 6;
-        
         }
+
         .letter-title {
             font-family: "Patrick Hand", cursive, sans-serif;
             font-size: 16px;
@@ -114,7 +124,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: 6;
+            z-index: 7;
             overflow: visible;
         }
 
@@ -127,7 +137,8 @@
             animation: floatHeartUp 2.2s ease-out forwards;
         }
 
-        @keyframes floatHeartUp {0% {
+        @keyframes floatHeartUp {
+            0% {
                 opacity: 0;
                 transform: translateY(0) scale(0.7);
             }
@@ -139,7 +150,6 @@
                 transform: translateY(-150px) scale(1.25);
             }
         }
-
         .controls {
             display: flex;
             flex-wrap: wrap;
@@ -180,24 +190,6 @@
             font-size: 14px;
             line-height: 1.75;
         }
-        #heartCanvasBox.side-drawer {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    width: min(390px, calc(100vw - 32px));
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    z-index: 999;
-    margin: 0;
-    transform: translateX(120%);
-    transition: transform 0.35s ease;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-}
-
-#heartCanvasBox.side-drawer.open {
-    display: block;
-    transform: translateX(0);
-}
 
         .song-btn {
             display: inline-block;
@@ -231,40 +223,25 @@
             margin: 0 auto;
             border-radius: 12px;
         }
+
         #kokoHeartBox.side-drawer {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    width: min(390px, calc(100vw - 32px));
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    z-index: 999;
-    margin: 0;
-    transform: translateX(120%);
-    transition: transform 0.35s ease;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-}
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: min(390px, calc(100vw - 32px));
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+            z-index: 999;
+            margin: 0;
+            transform: translateX(120%);
+            transition: transform 0.35s ease;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+        }
 
-#kokoHeartBox.side-drawer.open {
-    display: block;
-    transform: translateX(0);
-}
-
-.envelope-wrapper {
-    position: relative;
-    overflow: hidden;
-}
-
-.envelope-wrapper .letter 
-.envelope .letter {
-    opacity: 1;
-    pointer-events: auto;
-}
-.envelope-wrapper .flap,
-.envelope-wrapper .pocket {
-    position: relative;
-    z-index: 3;
-}
+        #kokoHeartBox.side-drawer.open {
+            display: block;
+            transform: translateX(0);
+        }
     </style>
 </head>
 <body>
@@ -289,30 +266,33 @@
         <button type="button" class="ctrl-btn" id="closeBtn" onclick="closeEnvelope()">CLOSE</button>
         <button type="button" class="ctrl-btn" onclick="showMoreLetter()">Surprise</button>
     </div>
-<div class="step-card" id="pwGateBox" style="display: none;">
-    <p style="margin: 0 0 10px; font-weight: bold; color: #d6336c;">
-        🔐 Anniversary Date ထည့်ပါ
-    </p>
-    <input
-        type="password"
-        id="anniPwInput"
-        placeholder="442024"
-        onkeydown="if (event.key === 'Enter') checkAnniPw()"
-        style="padding: 8px 12px; border: 1.5px solid #f2849e; border-radius: 8px; width: 70%; max-width: 220px; text-align: center;"
-    />
-    <div style="margin-top: 10px;">
-        <button type="button" class="ctrl-btn" onclick="checkAnniPw()">Unlock 💖</button>
+
+    <div class="step-card" id="pwGateBox" style="display: none;">
+        <p style="margin: 0 0 10px; font-weight: bold; color: #d6336c;">
+    🔐 Anniversary Date ထည့်ပါ
+        </p>
+        <input
+            type="password"
+            id="anniPwInput"
+            placeholder="442024"
+            onkeydown="if (event.key === 'Enter') checkAnniPw()"
+            style="padding: 8px 12px; border: 1.5px solid #f2849e; border-radius: 8px; width: 70%; max-width: 220px; text-align: center;"
+        />
+        <div style="margin-top: 10px;">
+            <button type="button" class="ctrl-btn" onclick="checkAnniPw()">Unlock 💖</button>
+        </div>
+        <p id="pwErrorMsg" style="margin: 8px 0 0; color: #c92a2a; font-size: 12.5px;"></p>
     </div>
-    <p id="pwErrorMsg" style="margin: 8px 0 0; color: #c92a2a; font-size: 12.5px;"></p>
-</div>
+
     <!-- ၂။ Surprise နှိပ်ရင် ပေါ်လာမယ့် နောက်ထပ်စာ -->
     <div class="step-card" id="moreLetterBox">
         <p style="margin: 0 0 12px;">
             အဝေးမှာ ရှိနေရပေမဲ့ ကိုကိုက အမြဲ ဦးစားပေးပြီး ချစ်ပေးခဲ့တဲ့ အချိန်တိုင်းအတွက် အရမ်းတန်ဖိုးထားမိပါတယ်
-                နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတာမို့ တစ်ယောက်အပေါ်တစ်ယောက်စစ်မှန်သောချစ်ခြင်းတွေနဲ့လက်လျော့ဘဲရှေ့ဆက်သွားကြမယ်နော်ကိုကို✨
+            နောက်ထပ်လည်း အတူတူ ဖန်တီးရမယ့် အမှတ်တရတွေ အများကြီး ကျန်သေးတာမို့ တစ်ယောက်အပေါ်တစ်ယောက်စစ်မှန်သောချစ်ခြင်းတွေနဲ့လက်လျော့ဘဲရှေ့ဆက်သွားကြမယ်နော်ကိုကို✨
         </p>
         <button type="button" class="ctrl-btn" onclick="showSongStep()">ဆက်ကြည့်မယ်</button>
     </div>
+
     <!-- ၃။ supriseနှိပ်ရင် ပေါ်လာမယ့် သီချင်း -->
     <div class="step-card" id="songStepBox">
         <p style="margin: 0 0 6px;">"I have loved you since we were 18..." 💕
@@ -327,61 +307,61 @@
     </div>
 
     <!-- ၄။ နောက်ထပ် Surprise နှိပ်ရင် ပေါ်လာမယ့် အသည်းပုံ (အလယ်မှာ love you so much Ko Ko) -->
-<div class="heart-canvas-box side-drawer" id="kokoHeartBox" style="display: none;">
-    <div style="display: flex; justify-content: flex-end;">
-        <button type="button" class="ctrl-btn" onclick="closeHeartDrawer()">✕ ပိတ်မယ်</button>
+    <div class="heart-canvas-box side-drawer" id="kokoHeartBox" style="display: none;">
+        <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="ctrl-btn" onclick="closeHeartDrawer()">✕ ပိတ်မယ်</button>
+        </div>
+        <canvas id="textHeartCanvas" width="360" height="340"></canvas>
+        <button type="button" class="ctrl-btn" style="margin-top: 10px;" onclick="startTextHeart()">
+            Replay ❤️
+        </button>
     </div>
-    <canvas id="textHeartCanvas" width="360" height="340"></canvas>
-    <button type="button" class="ctrl-btn" style="margin-top: 10px;" onclick="startTextHeart()">
-        Replay ❤️
-    </button>
-</div>
 
     <script>
         let heartTimer = null;
-let isPwUnlocked = false;
+        let isPwUnlocked = false;
 
-function showMoreLetter() {
-    if (isPwUnlocked) {
-        document.getElementById("moreLetterBox").style.display = "block";
-        return;
-    }
-    const gate = document.getElementById("pwGateBox");
-    gate.style.display = "block";
-    document.getElementById("pwErrorMsg").textContent = "";
-    document.getElementById("anniPwInput").focus();
-}
-
-async function checkAnniPw() {
-    const input = document.getElementById("anniPwInput");
-    const err = document.getElementById("pwErrorMsg");
-    const value = input.value.trim();
-
-    err.textContent = "";
-
-    try {
-        const res = await fetch("/api/verify-anni", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ password: value })
-        });
-        const data = await res.json();
-
-        if (res.ok && data.ok) {
-            isPwUnlocked = true;
-            document.getElementById("pwGateBox").style.display = "none";
-            document.getElementById("moreLetterBox").style.display = "block";
-        } else {
-            err.textContent = data.message || "Date မမှန်သေးဘူးနော် ကိုကို 🥺";
+        function showMoreLetter() {
+            if (isPwUnlocked) {
+                document.getElementById("moreLetterBox").style.display = "block";
+                return;
+            }
+            const gate = document.getElementById("pwGateBox");
+            gate.style.display = "block";
+            document.getElementById("pwErrorMsg").textContent = "";
+            document.getElementById("anniPwInput").focus();
         }
-    } catch (e) {
-        err.textContent = "Server နဲ့ ချိတ်မရသေးဘူး၊ ပြန်စမ်းကြည့်ပါနော်";
-    }
-}
+
+        async function checkAnniPw() {
+            const input = document.getElementById("anniPwInput");
+            const err = document.getElementById("pwErrorMsg");
+            const value = input.value.trim();
+
+            err.textContent = "";
+
+            try {
+                const res = await fetch("/api/verify-anni", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: value })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.ok) {
+                    isPwUnlocked = true;
+                    document.getElementById("pwGateBox").style.display = "none";
+                    document.getElementById("moreLetterBox").style.display = "block";
+                } else {
+                    err.textContent = data.message || "Date မမှန်သေးဘူးနော် ကိုကို 🥺";
+                }
+            } catch (e) {
+                err.textContent = "Server နဲ့ ချိတ်မရသေးဘူး၊ ပြန်စမ်းကြည့်ပါနော်";
+            }
+        }
         function spawnHeart() {
             const layer = document.getElementById("hearts-layer");
             const heart = document.createElement("div");
-            const icons = ["♥", "❤", "💕"];
+            const icons = ["♥️", "❤️", "💕"];
             heart.className = "floating-heart";
             heart.textContent = icons[Math.floor(Math.random() * icons.length)];
             heart.style.left = (25 + Math.random() * 230) + "px";
@@ -417,34 +397,31 @@ async function checkAnniPw() {
             clearInterval(heartTimer);
         }
 
-        function showMoreLetter() {
-            document.getElementById("moreLetterBox").style.display = "block";
-        }
-
         function showSongStep() {
             document.getElementById("songStepBox").style.display = "block";
         }
 
         function showKoKoHeartStep() {
-    const box = document.getElementById("kokoHeartBox");
-    if (!box) return;
-    box.style.display = "block";
-    requestAnimationFrame(() => box.classList.add("open"));
-    if (typeof startTextHeart === "function") {
-        startTextHeart();
-    }
-}
-
-function closeHeartDrawer() {
-    const box = document.getElementById("kokoHeartBox");
-    if (!box) return;
-    box.classList.remove("open");
-    setTimeout(() => {
-        if (!box.classList.contains("open")) {
-            box.style.display = "none";
+            const box = document.getElementById("kokoHeartBox");
+            if (!box) return;
+            box.style.display = "block";
+            requestAnimationFrame(() => box.classList.add("open"));
+            if (typeof startTextHeart === "function") {
+                startTextHeart();
+            }
         }
-    }, 350);
-}
+
+        function closeHeartDrawer() {
+            const box = document.getElementById("kokoHeartBox");
+            if (!box) return;
+            box.classList.remove("open");
+            setTimeout(() => {
+                if (!box.classList.contains("open")) {
+                    box.style.display = "none";
+                }
+            }, 350);
+        }
+
         const canvas = document.getElementById("textHeartCanvas");
         const ctx = canvas.getContext("2d");
         const totalPts = 130;
@@ -477,6 +454,7 @@ function closeHeartDrawer() {
             ctx.font = "bold 16px system-ui, -apple-system, sans-serif";
             ctx.fillText("love you so much Ko Ko", canvas.width / 2, canvas.height / 2 - 4);
             ctx.restore();
+
             // ဗီဒီယိုထဲကလို I Love You စာသားလေးတွေနဲ့ အသည်းပုံဖော်ခြင်း
             for (let i = 0; i <= idx; i++) {
                 const t = (i / totalPts) * Math.PI * 2;
@@ -491,7 +469,6 @@ function closeHeartDrawer() {
                 ctx.fillText("I Love You", 0, 0);
                 ctx.restore();
             }
-
             if (idx < totalPts - 1) {
                 idx++;
             } else {
