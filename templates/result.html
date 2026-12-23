@@ -274,8 +274,8 @@
         <button type="button" class="ctrl-btn" id="closeBtn" onclick="closeEnvelope()">CLOSE</button>
         <button type="button" class="ctrl-btn" onclick="showMoreLetter()">Surprise</button>
     </div>
-    function showMoreLetter() {
-    const box = document.getElementById("moreLetterBox");
+function showMoreLetter() {
+    const morebox = document.getElementById("moreLetterBox");
     if (!box) return;
     box.style.display = "block";
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
