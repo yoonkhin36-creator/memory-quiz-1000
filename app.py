@@ -1,6 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify
 from functools import wraps
-
 app = Flask(__name__)
 app.secret_key = "1000-days-secret-key"
 ANNIVERSARY_PW = "442024"  # ကိုယ့် Anni date နဲ့ ပြောင်းပါ
