@@ -122,7 +122,7 @@ QUESTIONS = [
         "memory_note": "Happy 1000th Day! ရက် ၁၀၀၀ ပြည့်ပြီနော်ကိုကို🤭 🎉}
     ] 
 
-@app.route("/quiz", methods=["GET", "POST"])
+@app.route("/quiz")
 @pw_required
 def quiz():
     q_index = session.get("current_q", 0)
