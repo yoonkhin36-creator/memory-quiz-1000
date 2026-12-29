@@ -1,15 +1,34 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify
+from functools import wraps
 
 app = Flask(__name__)
 app.secret_key = "1000-days-secret-key"
 ANNIVERSARY_PW = "442024"  # ကိုယ့် Anni date နဲ့ ပြောင်းပါ
-
+def pw_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not session.get("anni_unlocked"):
+            return redirect(url_for("pw_gate"))
+        return fn(*args, **kwargs)
+    return wrapper
+    @app.route("/", methods=["GET", "POST"])
+def pw_gate():
+    error = None
+    if request.method == "POST":
+        pw = (request.form.get("password") or "").strip()
+        if pw == ANNIVERSARY_PW:
+            session["anni_unlocked"] = True
+            return redirect(url_for("quiz_page"))
+        error = "Date မမှန်သေးဘူးနော် ကိုကို 🥺"
+    return render_template("password.html", error=error)
 @app.route("/api/verify-anni", methods=["POST"])
 def verify_anni():
     data = request.get_json(silent=True) or {}
     pw = str(data.get("password", "")).strip()
 
-    if pw == ANNIVERSARY_PW:
+        if pw == ANNIVERSARY_PW:
+        session["anni_unlocked"] = True
+        return jsonify({"ok": True})
         return jsonify({"ok": True})
     return jsonify({"ok": False, "message": "Date မမှန်သေးဘူးနော် ကိုကို 🥺"}), 401
 QUESTIONS = [
