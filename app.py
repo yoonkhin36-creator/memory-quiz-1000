@@ -17,7 +17,7 @@ def pw_gate():
         pw = (request.form.get("password") or "").strip()
         if pw == ANNIVERSARY_PW:
             session["anni_unlocked"] = True
-            return redirect(url_for("quiz_page"))
+            return redirect(url_for("quiz"))
         error = "Date မမှန်သေးဘူးနော် ကိုကို 🥺"
     return render_template("password.html", error=error)
 @app.route("/api/verify-anni", methods=["POST"])
@@ -119,20 +119,11 @@ QUESTIONS = [
         "question": "ဒီနေ့ဟာ ချစ်ချစ် တွဲလာတာ ဘယ်နှစ်ရက်မြောက်နေ့လဲ?",
         "options": ["ရက် 500 ပြည့်", "ရက် 777 ပြည့်", "ရက် 1000 ပြည့်", "ရက် 1200 ပြည့်"],
         "answer": "ရက် 1000 ပြည့်",
-        "memory_note": "Happy 1000th Day! ရက် ၁၀၀၀ ပြည့်ပြီနော်ကိုကို🤭 🎉"
-    }
-]
-
-
-@app.route("/")
-def index():
-    session["current_q"] = 0
-    session["score"] = 0
-    session["feedback"] = None
-    return redirect(url_for("quiz"))
-
+        "memory_note": "Happy 1000th Day! ရက် ၁၀၀၀ ပြည့်ပြီနော်ကိုကို🤭 🎉}
+    ] 
 
 @app.route("/quiz", methods=["GET", "POST"])
+@pw_required
 def quiz():
     q_index = session.get("current_q", 0)
 
@@ -167,8 +158,8 @@ def quiz():
         feedback=feedback
     )
 
-
 @app.route("/result")
+@pw_required
 def result():
     score = session.get("score", 0)
     total = len(QUESTIONS)
