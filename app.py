@@ -16,8 +16,8 @@ def pw_gate():
     if request.method == "POST":
         pw = (request.form.get("password") or "").strip()
         if pw == ANNIVERSARY_PW:
-            session["anni_unlocked"] = True
-            return redirect(url_for("quiz"))
+        session["anni_unlocked"] = True
+        return redirect(url_for("quiz"))
         error = "Date မမှန်သေးဘူးနော် ကိုကို 🥺"
     return render_template("password.html", error=error)
 @app.route("/api/verify-anni", methods=["POST"])
