@@ -8,9 +8,9 @@ def pw_required(fn):
     def wrapper(*args, **kwargs):
         if not session.get("anni_unlocked"):
             return redirect(url_for("pw_gate"))
-        return fn(*args, **kwargs)
-    return wrapper
-    @app.route("/", methods=["GET", "POST"])
+                return fn(*args, **kwargs)
+            return wrapper
+@app.route("/", methods=["GET", "POST"])
 def pw_gate():
     error = None
     if request.method == "POST":
