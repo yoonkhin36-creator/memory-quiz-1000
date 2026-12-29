@@ -163,6 +163,8 @@ def quiz():
 def result():
     score = session.get("score", 0)
     total = len(QUESTIONS)
+    session.pop("current_q", None)
+    session.pop("score", None)
     return render_template("result.html", score=score, total=total)
 
 
